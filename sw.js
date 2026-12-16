@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tonkla-ai-v7';
+const CACHE_NAME = 'tonkla-ai-v8';
 const ASSETS = [
     './',
     './index.html',

@@ -241,14 +241,19 @@ const App = (() => {
         if (!response.ok) {
             const err = await response.json().catch(() => ({}));
 
-            // Rate limit — auto-retry up to 3 times
-            if (response.status === 429) {
+            // Rate limit or temporary overload (429 / 503) — auto-retry up to 3 times
+            if (response.status === 429 || response.status === 503) {
                 if (retryCount < 3) {
-                    const waitSec = Math.pow(2, retryCount) * 2; // 2s, 4s, 8s
-                    console.log(`Rate limited. Retrying in ${waitSec}s... (attempt ${retryCount + 1}/3)`);
+                    const waitSec = Math.pow(2, retryCount); // 1s, 2s, 4s
+                    console.log(`Temporary API busy (${response.status}). Retrying in ${waitSec}s... (attempt ${retryCount + 1}/3)`);
                     await new Promise(r => setTimeout(r, waitSec * 1000));
                     return callGeminiAPI(messages, retryCount + 1);
                 }
+
+                if (response.status === 503) {
+                    throw new Error('SERVICE_UNAVAILABLE');
+                }
+
                 // Check if it's a quota exhaustion vs temporary rate limit
                 const errMsg = err?.error?.message?.toLowerCase() || '';
 
@@ -940,7 +945,12 @@ const App = (() => {
                 return;
             }
 
-            const errorMsg = 'โปรดถามใหม่อีกครั้งเพื่อให้ผมเข้าใจมากขึ้น';
+            let errorMsg = 'โปรดถามใหม่อีกครั้งเพื่อให้ผมเข้าใจมากขึ้น';
+            if (err.message === 'SERVICE_UNAVAILABLE' || err.message === 'RATE_LIMITED') {
+                errorMsg = 'ขออภัยครับ ตอนนี้ระบบ AI มีผู้ใช้งานจำนวนมากชั่วคราว กรุณากดส่งคำถามใหม่อีกครั้งในอีกสักครู่นะครับ 😊\n\n🌐 **ดูข้อมูลเพิ่มเติมได้ที่:** [วิทยาลัยเทคโนโลยีชลบุรี](https://techno-chon.ac.th/)\n📝 **ลงทะเบียนเรียนออนไลน์:** [คลิกที่นี่](https://www.techno-chon.ac.th/register_technochon/#/register)';
+            } else if (err.message === 'QUOTA_EXHAUSTED') {
+                errorMsg = 'ขออภัยครับ โควต้าการใช้งาน AI ประจำวันเต็มชั่วคราว สามารถดูข้อมูลการรับสมัครได้โดยตรงที่เว็บไซต์วิทยาลัยครับ 😊\n\n🌐 **ดูข้อมูลเพิ่มเติมได้ที่:** [วิทยาลัยเทคโนโลยีชลบุรี](https://techno-chon.ac.th/)';
+            }
             const suggestions = getFollowUpSuggestions(message, errorMsg);
             const aiMsg = { role: 'ai', content: errorMsg, timestamp: Date.now(), suggestions };
             conv.messages.push(aiMsg);

@@ -15,6 +15,12 @@
  */
 
 const DEFAULT_MODEL = 'gemini-3.6-flash';
+const FALLBACK_MODELS = [
+    'gemini-2.5-flash',
+    'gemini-2.0-flash',
+    'gemini-2.0-flash-lite',
+];
+const RETRYABLE_STATUSES = new Set([404, 429, 500, 503]);
 
 function getAllowedOrigin(env) {
     return env.ALLOWED_ORIGIN ? env.ALLOWED_ORIGIN.trim().replace(/\/+$/, '') : '*';
@@ -107,33 +113,61 @@ export default {
         if (body.generationConfig) payload.generationConfig = body.generationConfig;
         if (body.safetySettings) payload.safetySettings = body.safetySettings;
 
-        const model = (env.GEMINI_MODEL || DEFAULT_MODEL).trim();
-        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const preferredModel = (env.GEMINI_MODEL || DEFAULT_MODEL).trim();
+        const modelsToTry = [
+            preferredModel,
+            ...FALLBACK_MODELS.filter(m => m !== preferredModel),
+        ];
 
-        try {
-            const geminiRes = await fetch(geminiUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-goog-api-key': env.GEMINI_API_KEY,
-                },
-                body: JSON.stringify(payload),
-            });
+        let lastStatus = 502;
+        let lastResponseText = JSON.stringify({ error: { message: 'Failed to contact Gemini API.' } });
 
-            const responseText = await geminiRes.text();
-            return new Response(responseText, {
-                status: geminiRes.status,
-                headers: {
-                    'Content-Type': 'application/json; charset=utf-8',
-                    ...corsHeaders,
-                },
-            });
-        } catch (err) {
-            return jsonResponse(
-                { error: { message: err?.message || 'Failed to contact Gemini API.' } },
-                502,
-                corsHeaders
-            );
+        for (let i = 0; i < modelsToTry.length; i++) {
+            const model = modelsToTry[i];
+            const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+            try {
+                const geminiRes = await fetch(geminiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': env.GEMINI_API_KEY,
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const responseText = await geminiRes.text();
+                lastStatus = geminiRes.status;
+                lastResponseText = responseText;
+
+                if (geminiRes.ok) {
+                    return new Response(responseText, {
+                        status: geminiRes.status,
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf-8',
+                            ...corsHeaders,
+                        },
+                    });
+                }
+
+                // ลองโมเดลสำรองเมื่อโมเดลหลักคิวเต็ม/ไม่พร้อมใช้งาน (503/429/404)
+                if (!RETRYABLE_STATUSES.has(geminiRes.status)) {
+                    break;
+                }
+            } catch (err) {
+                lastStatus = 502;
+                lastResponseText = JSON.stringify({
+                    error: { message: err?.message || 'Failed to contact Gemini API.' },
+                });
+            }
         }
+
+        return new Response(lastResponseText, {
+            status: lastStatus,
+            headers: {
+                'Content-Type': 'application/json; charset=utf-8',
+                ...corsHeaders,
+            },
+        });
     },
 };
