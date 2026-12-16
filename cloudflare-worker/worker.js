@@ -11,14 +11,14 @@
  * 3. (ไม่บังคับ) เพิ่ม Variable ชื่อ ALLOWED_ORIGIN = https://<ชื่อผู้ใช้>.github.io
  *    เพื่อจำกัดให้เรียกใช้ได้เฉพาะเว็บของคุณ
  * 4. (ไม่บังคับ) เพิ่ม Variable ชื่อ GEMINI_MODEL เพื่อเปลี่ยนชื่อโมเดลได้โดยไม่ต้องแก้โค้ด
- *    (ค่าเริ่มต้น: gemini-3.6-flash)
+ *    (ค่าเริ่มต้น: gemini-2.5-flash และมีโมเดลสำรองอัตโนมัติ)
  */
 
-const DEFAULT_MODEL = 'gemini-3.6-flash';
+const DEFAULT_MODEL = 'gemini-2.5-flash';
 const FALLBACK_MODELS = [
-    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
     'gemini-2.0-flash',
-    'gemini-2.0-flash-lite',
+    'gemini-3.6-flash',
 ];
 const RETRYABLE_STATUSES = new Set([404, 429, 500, 503]);
 
@@ -145,6 +145,8 @@ export default {
                         status: geminiRes.status,
                         headers: {
                             'Content-Type': 'application/json; charset=utf-8',
+                            'X-Worker-Version': '2',
+                            'X-Gemini-Model': model,
                             ...corsHeaders,
                         },
                     });
@@ -166,6 +168,7 @@ export default {
             status: lastStatus,
             headers: {
                 'Content-Type': 'application/json; charset=utf-8',
+                'X-Worker-Version': '2',
                 ...corsHeaders,
             },
         });
