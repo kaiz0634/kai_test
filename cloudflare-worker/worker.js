@@ -16,8 +16,12 @@
 
 const DEFAULT_MODEL = 'gemini-3.6-flash';
 
+function getAllowedOrigin(env) {
+    return env.ALLOWED_ORIGIN ? env.ALLOWED_ORIGIN.trim().replace(/\/+$/, '') : '*';
+}
+
 function getCorsHeaders(env) {
-    const allowedOrigin = env.ALLOWED_ORIGIN ? env.ALLOWED_ORIGIN.trim() : '*';
+    const allowedOrigin = getAllowedOrigin(env);
 
     return {
         'Access-Control-Allow-Origin': allowedOrigin,
@@ -57,9 +61,10 @@ export default {
         }
 
         // ตรวจสอบโดเมนต้นทางหากตั้งค่า ALLOWED_ORIGIN ไว้
-        if (env.ALLOWED_ORIGIN && env.ALLOWED_ORIGIN.trim() !== '*') {
+        const allowedOrigin = getAllowedOrigin(env);
+        if (allowedOrigin !== '*') {
             const origin = request.headers.get('Origin');
-            if (origin && origin !== env.ALLOWED_ORIGIN.trim()) {
+            if (origin && origin !== allowedOrigin) {
                 return jsonResponse(
                     { error: { message: 'Origin not allowed.' } },
                     403,

@@ -41,7 +41,7 @@ const App = (() => {
 
     // --- Gemini API Proxy (Cloudflare Worker) ---
     // นำ URL ของ Cloudflare Worker ที่ Deploy แล้วมาใส่แทนที่ตรงนี้
-    const GEMINI_PROXY_URL = 'tonkla-gemini-proxy.6847662.workers.dev';
+    const GEMINI_PROXY_URL = 'https://tonkla-gemini-proxy.6847662.workers.dev';
 
     let state = {
         userName: localStorage.getItem('tonkla_user_name') || 'คุณ',
