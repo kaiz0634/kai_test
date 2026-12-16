@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ต้นกล้า — รุ่นพี่ AI ประจำวิทยาลัยเทคโนโลยีชลบุรี พร้อมดูแลและช่วยเหลือรุ่นน้องทุกเรื่อง">
+    <title>ต้นกล้า AI — รุ่นพี่ประจำวิทยาลัยเทคโนโลยีชลบุรี</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#E63946">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ต้นกล้า AI">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNFNjM5NDYiIGQ9Ik0xMiA0Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMiAyLS45IDItMi0uOS0yLTItMnptLTUgMmMtMS4xIDAtMiAuOS0yIDJzLjkgMiAyIDIgMi0uOSAyLTItLjktMi0yLTJ6bTEwIDBjLTEuMSAwLTIgLjktMiAyczctOSAyIDIgMi0uOSAyLTItLjktMi0yLTJ6bS01IDVjLTMuMyAwLTYgMi43LTYgNiAwIDIuMiAxLjggNCA0IDRoNGMyLjIgMCA0LTEuOCA0LTQgMC0zLjMtMi43LTYtNi02eiIvPjwvc3ZnPg==">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- Walking Dog Gimmick -->
+    <div class="walking-dog-wrapper" id="walkingDog">
+        <div class="walking-dog">🐕</div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-decoration">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-wrapper">
+                    <a href="https://techno-chon.ac.th/" target="_blank" title="วิทยาลัยเทคโนโลยีชลบุรี"
+                        class="ctc-logo-link">
+                        <img src="assets/images/ctc.png" alt="CTC Logo">
+                    </a>
+                    <div class="logo-divider"></div>
+                    <div class="logo-icon">
+                        <img src="assets/images/tonka.png" alt="Tonka AI"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <span class="logo-text">ต้นกล้า</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span data-i18n="new_chat">แชทใหม่</span>
+            </button>
+
+            <div class="chat-history" id="chatHistory">
+                <div class="history-section-title" data-i18n="chat_history">ประวัติการสนทนา</div>
+                <!-- Chat history items will be injected by JS -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="profile-section">
+                    <button class="profile-btn" id="settingsBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>
+                        <span id="profileNameDisplay" data-i18n="settings">ตั้งค่าระบบ</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Top Bar -->
+            <header class="chat-header">
+                <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <div class="header-info">
+                    <h1 class="header-title">ต้นกล้า AI</h1>
+                    <span class="header-status">
+                        <span class="status-dot"></span>
+                        <span data-i18n="header_status">พร้อมดูแลรุ่นน้อง</span>
+                    </span>
+                </div>
+
+                <div class="ctc-weather-widget" id="ctcWeatherWidget"
+                    title="เวลาและสภาพอากาศที่วิทยาลัยเทคโนโลยีชลบุรี">
+                    <span class="weather-time" id="weatherTime">--:--</span>
+                    <div class="weather-divider"></div>
+                    <span class="weather-icon" id="weatherIcon">☁️</span>
+                    <span class="weather-temp" id="weatherTemp">--°C</span>
+                </div>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="สลับธีมสว่าง/มืด">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+                <a class="register-header-btn" id="registerHeaderBtn"
+                   href="https://www.techno-chon.ac.th/register_technochon/#/register"
+                   target="_blank" rel="noopener noreferrer">
+                    📝 ลงทะเบียนเรียน
+                </a>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-logo">
+                        <div class="welcome-logo-inner">
+                            <img src="assets/images/tonka.png" alt="Tonka AI"
+                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 20px rgba(230, 57, 70, 0.25);">
+                        </div>
+                    </div>
+                    <h2 class="welcome-title">สวัสดีครับน้องๆ! พี่<span class="text-gradient">ต้นกล้า</span> เอง 👋</h2>
+                    <p class="welcome-subtitle">รุ่นพี่ AI ประจำวิทยาลัยเทคโนโลยีชลบุรี
+                        พร้อมดูแลและช่วยเหลือรุ่นน้องทุกเรื่อง มีอะไรปรึกษาพี่ได้เลยนะ!</p>
+
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" data-prompt="จะสมัครเรียนที่วิทยาลัยเทคโนโลยีชลบุรีต้องทำอย่างไรบ้าง">
+                            <div class="suggestion-icon">📋</div>
+                            <div class="suggestion-text">
+                                <strong>ขั้นตอนการสมัครเรียน</strong>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="สมัครเรียนที่วิทยาลัยเทคโนโลยีชลบุรีต้องใช้เอกสารอะไรบ้าง">
+                            <div class="suggestion-icon">📄</div>
+                            <div class="suggestion-text">
+                                <strong>เอกสารที่ต้องใช้ในการสมัคร</strong>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="วิทยาลัยเทคโนโลยีชลบุรีมีสาขาวิชาอะไรให้เลือกบ้าง">
+                            <div class="suggestion-icon">🎓</div>
+                            <div class="suggestion-text">
+                                <strong>สาขาวิชาที่เปิดรับสมัคร</strong>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="ค่าเทอมและค่าใช้จ่ายในการสมัครเรียนที่วิทยาลัยเทคโนโลยีชลบุรีเป็นเท่าไหร่">
+                            <div class="suggestion-icon">💰</div>
+                            <div class="suggestion-text">
+                                <strong>ค่าเทอมและค่าใช้จ่าย</strong>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="ข้อดีของวิทยาลัยเทคโนโลยีชลบุรีมีอะไรบ้าง">
+                            <div class="suggestion-icon">⭐</div>
+                            <div class="suggestion-text">
+                                <strong>ข้อดีของเทคโนโลยีชลบุรี</strong>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="คู่มือชุดประจำวันของวิทยาลัยเทคโนโลยีชลบุรีมีระเบียบการแต่งกายอย่างไรบ้าง">
+                            <div class="suggestion-icon">👔</div>
+                            <div class="suggestion-text">
+                                <strong>ชุดประจำวัน</strong>
+                            </div>
+                        </button>
+                        <button class="suggestion-card suggestion-card--other" id="otherQuestionBtn">
+                            <div class="suggestion-icon">✏️</div>
+                            <div class="suggestion-text">
+                                <strong>อื่นๆ — พิมพ์คำถามเอง</strong>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area input-area-hidden" id="chatInputArea">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea id="messageInput" placeholder="พิมพ์ข้อความถึงต้นกล้า..."
+                            data-i18n-placeholder="input_placeholder" rows="1" aria-label="Message input"></textarea>
+                        <div class="input-actions">
+                            <button class="mic-btn" id="micBtn" aria-label="Voice input">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                                </svg>
+                            </button>
+                            <button class="send-btn" id="sendBtn" aria-label="Send message" disabled>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 2L11 13" />
+                                    <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="input-hint">พี่ต้นกล้าอาจให้ข้อมูลที่ไม่ถูกต้องในบางครั้ง
+                        กรุณาตรวจสอบข้อมูลสำคัญด้วยตนเองนะครับ 😊</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-i18n="settings_title">ตั้งค่าระบบ</h3>
+                <button class="modal-close" id="settingsModalClose" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <!-- Profile Section -->
+                <div class="settings-section">
+                    <div class="settings-section-title" data-i18n="settings_profile">ข้อมูลส่วนตัว (เรียกชื่อ)</div>
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
+                        <div class="profile-pic-container"
+                            style="width: 60px; height: 60px; border-radius: 50%; background: var(--bg-color-alt); border: 2px solid var(--border-color); display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; position: relative;"
+                            onclick="document.getElementById('profilePicInput').click()">
+                            <div id="profilePicPreview" style="width: 100%; height: 100%;"></div>
+                            <span id="profilePicInitials"
+                                style="position: absolute; font-weight: bold; color: var(--text-color-secondary);"></span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start;">
+                            <input type="file" id="profilePicInput" accept="image/*" style="display:none;">
+                            <button type="button" class="btn-secondary"
+                                style="padding: 5px 10px; font-size: 12px; min-width: auto;"
+                                onclick="document.getElementById('profilePicInput').click()">เปลี่ยนรูปโปรไฟล์</button>
+                            <button type="button" class="btn-text" id="profilePicRemove"
+                                style="display:none; color: var(--danger-color); font-size: 12px; padding: 0;">ลบรูป</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="userNameInput" placeholder="เช่น พี่เอก, น้องแพร" autocomplete="off"
+                            maxlength="30">
+                    </div>
+                </div>
+
+                <!-- Theme Color Section -->
+                <div class="settings-section">
+                    <div class="settings-section-title" data-i18n="settings_theme">สีธีมหลัก (Theme Color)</div>
+                    <div class="color-picker" id="colorPicker">
+                        <div class="color-swatch active" data-val="red" title="Red (แดง)"></div>
+                        <div class="color-swatch" data-val="blue" title="Blue (ฟ้า)"></div>
+                        <div class="color-swatch" data-val="green" title="Green (เขียว)"></div>
+                        <div class="color-swatch" data-val="purple" title="Purple (ม่วง)"></div>
+                    </div>
+                </div>
+
+                <!-- Language Section -->
+                <div class="settings-section">
+                    <div class="settings-section-title" data-i18n="settings_lang">ภาษา (Language)</div>
+                    <div class="lang-picker" id="langPicker">
+                        <button class="lang-btn active" data-val="th">ภาษาไทย (TH)</button>
+                        <button class="lang-btn" data-val="en">English (EN)</button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-primary" id="settingsModalSave" data-i18n="settings_save"
+                        style="width: 100%;">บันทึกการตั้งค่า</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

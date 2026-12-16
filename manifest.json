@@ -1,0 +1,21 @@
+{
+    "name": "ต้นกล้า AI",
+    "short_name": "Tonkla AI",
+    "description": "ต้นกล้า — รุ่นพี่ AI ประจำวิทยาลัยเทคโนโลยีชลบุรี",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#F5F5F5",
+    "theme_color": "#E63946",
+    "icons": [
+        {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNFNjM5NDYiIGQ9Ik0xMiA0Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMiAyLS45IDItMi0uOS0yLTItMnptLTUgMmMtMS4xIDAtMiAuOS0yIDJzLjkgMiAyIDIgMi0uOSAyLTItLjktMi0yLTJ6bTEwIDBjLTEuMSAwLTIgLjktMiAyczLjkgMiAyIDIgMi0uOSAyLTItLjktMi0yLTJ6bS01IDVjLTMuMyAwLTYgMi43LTYgNiAwIDIuMiAxLjggNCA0IDRoNGMyLjIgMCA0LTEuOCA0LTQgMC0zLjMtMi43LTYtNi02eiIvPjwvc3ZnPg==",
+            "sizes": "192x192",
+            "type": "image/svg+xml"
+        },
+        {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNFNjM5NDYiIGQ9Ik0xMiA0Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMiAyLS45IDItMi0uOS0yLTItMnptLTUgMmMtMS4xIDAtMiAuOS0yIDJzLjkgMiAyIDIgMi0uOSAyLTItLjktMi0yLTJ6bTEwIDBjLTEuMSAwLTIgLjktMiAyczLjkgMiAyIDIgMi0uOSAyLTItLjktMi0yLTJ6bS01IDVjLTMuMyAwLTYgMi43LTYgNiAwIDIuMiAxLjggNCA0IDRoNGMyLjIgMCA0LTEuOCA0LTQgMC0zLjMtMi43LTYtNi02eiIvPjwvc3ZnPg==",
+            "sizes": "512x512",
+            "type": "image/svg+xml"
+        }
+    ]
+}
